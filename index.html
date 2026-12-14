@@ -568,6 +568,38 @@ details.lawres>summary{font-size:13.5px;font-weight:700;color:var(--sub);cursor:
 .rk-ask dt{font-weight:700;color:var(--pri)}
 .rk-ask dd{color:#3A4354;line-height:1.6}
 @media (max-width:560px){.rk-2{grid-template-columns:1fr}}
+
+/* ===== 대안교육 기관 목록 찾기 ===== */
+.af-steps{display:grid;grid-template-columns:1fr 22px 1.35fr 22px 1fr;align-items:stretch}
+.af-steps .nd{border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;font-size:12.5px;line-height:1.5;background:#fff}
+.af-steps .nd b{display:block;font-size:14px;letter-spacing:-.03em;margin-bottom:3px}
+.af-steps .nd .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--grn);color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-right:5px}
+.af-steps .ar{display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:800}
+.af-steps .ar::after{content:"→";font-size:18px}
+.af-ls{display:grid;gap:4px;margin-top:4px}
+.af-ls span{display:block;background:var(--line2);border-radius:7px;padding:3px 8px;font-weight:700;font-size:12px;transition:background .2s,color .2s}
+.af-ls span.hl{background:var(--grn);color:#fff}
+.af-rs{display:grid;gap:3px;margin-top:4px;font-size:12px}
+.af-rs i{font-style:normal;font-weight:800;color:var(--grn)}
+.af-rs .no i{color:var(--red)}
+.af-reg{margin-top:12px;background:var(--grn-50);border-radius:12px;padding:12px 14px}
+.af-reg .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.af-reg label{font-size:13.5px;font-weight:800;color:#123F30}
+.af-reg select{font-size:14.5px;padding:7px 10px;border:1.5px solid var(--grn-100);border-radius:9px;background:#fff;min-width:160px}
+.af-out{margin-top:10px}
+.af-out a{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--grn-100);border-radius:10px;padding:10px 12px;text-decoration:none}
+.af-out a b{display:block;font-size:14.5px}
+.af-out a small{display:block;font-size:12.5px;color:var(--sub)}
+.af-out a + a{margin-top:6px}
+.af-out .ar{margin-left:auto;color:var(--grn)}
+.af-tip{margin-top:8px;font-size:12.5px;color:#2E4B3F;line-height:1.55}
+.af-btn{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:700;color:var(--grn);background:var(--grn-50);border:1px solid var(--grn-100);border-radius:999px;padding:2px 9px}
+.af-none{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--red);background:var(--red-50);border-radius:999px;padding:2px 9px}
+@media (max-width:620px){
+  .af-steps{grid-template-columns:1fr}
+  .af-steps .ar{height:20px}
+  .af-steps .ar::after{content:"↓"}
+}
 </style>
 </head>
 <body>
@@ -914,17 +946,17 @@ const SIT = [
 { id:'alt', grp:'ex', icon:'branch', title:'대안교육·홈스쿨링으로 옮긴대요', sub:'기관 종류에 따라 처리가 완전히 달라요',
   sum:'같은 ‘대안교육’이라도 <b>교육감에게 등록한 대안교육기관</b>이면 유예 후 정원 외 학적관리, <b>미인가·미등록 시설이나 홈스쿨링</b>이면 유예·면제 사유가 아니어서 미인정결석 처리합니다. 먼저 기관의 종류부터 확인하세요.',
   table:{head:['구분','어떤 곳','학력','학교의 처리'],rows:[
-    ['학력인정 대안학교','교육감의 설립·인가를 받은 각종학교(「초·중등교육법」 제60조의3)','인정','전학'],
-    ['대안교육 위탁교육기관','교육감이 지정해 위탁교육을 하는 기관','원적교 학력 인정','위탁교육(학적·출석 유지)'],
-    ['대안교육기관','「대안교육기관에 관한 법률」에 따라 교육감에게 <b>등록</b>한 시설·법인·단체','미인정','취학 의무 유예 → 정원 외 학적관리 (미인정결석 아님)'],
-    ['미인가·미등록 시설, 홈스쿨링','인가도 등록도 하지 않은 시설, 가정 내 학습','미인정','미인정결석 → 수업일수 3분의 1이면 장기결석에 따른 정원 외']
+    ['학력인정 대안학교<br><button class="af-btn" data-aflist="hak">📋 인가 학교 목록</button>','교육감의 설립·인가를 받은 각종학교(「초·중등교육법」 제60조의3)','인정','전학'],
+    ['대안교육 위탁교육기관<br><button class="af-btn" data-aflist="wt">📋 교육청 지정 목록</button>','교육감이 지정해 위탁교육을 하는 기관 (해마다 지정·공고)','원적교 학력 인정','위탁교육(학적·출석 유지)'],
+    ['대안교육기관<br><button class="af-btn" data-aflist="reg">📋 등록 기관 현황</button>','「대안교육기관에 관한 법률」에 따라 교육감에게 <b>등록</b>한 시설·법인·단체','미인정','취학 의무 유예 → 정원 외 학적관리 (미인정결석 아님)'],
+    ['미인가·미등록 시설, 홈스쿨링<br><span class="af-none">목록 없음 — 위 세 목록 어디에도 없으면 여기</span>','인가도 등록도 하지 않은 시설, 가정 내 학습','미인정','미인정결석 → 수업일수 3분의 1이면 장기결석에 따른 정원 외']
   ]},
   check:[
     '등록 여부는 교육부 누리집의 대안교육기관 최신 목록이나 해당 시·도교육청에서 확인합니다. <b>다른 시·도에 등록된 기관</b>도 인정됩니다.',
     '등록 대안교육기관의 장은 유예하려는 학생의 인적 사항을 학생의 학교에 알려야 합니다.'
   ],
   steps:[
-    {t:'기관 종류 확인', who:'학교', when:'상담 때', d:'기관명, 등록·인가 여부를 확인합니다. 위 표의 어느 줄에 해당하는지 정합니다.'},
+    {t:'기관 종류 확인', who:'학교', when:'상담 때', d:'기관명과 소재지를 받아, 위 ‘기관 종류 확인 3단계’에서 그 시·도 교육청의 인가·지정·등록 목록을 차례로 찾아봅니다. 어느 목록에 있느냐로 위 표의 줄이 정해집니다.'},
     {t:'(등록 대안교육기관) 유예 신청', who:'보호자 → 학교', when:'', d:'유예 신청서, 대안교육기관 재학증명서, 학부모 소견서를 받습니다.'},
     {t:'의무교육관리위원회 심의와 결재', who:'학교', when:'', d:'유예일을 정해 결재하고, 다음 날부터 정원 외 학적관리합니다.'},
     {t:'(미인가·홈스쿨링) 미인정결석 관리', who:'담임 · 학적 담당', when:'결석 첫날부터', d:'유예·면제 대상이 아님을 안내하고 미인정결석으로 처리합니다. 수업일수 3분의 1이 되면 장기결석에 따른 정원 외 학적관리를 검토합니다.'}
@@ -934,7 +966,7 @@ const SIT = [
   rec:[{l:'등록 대안교육기관 재학으로 유예',a:'2026년 03월 03일 ○○초등학교 제1학년 입학(2026년 04월 06일 유예)',b:'2026.04.06. 대안교육기관 재학으로 인한 유예<br>2026.04.07. 정원 외 학적관리'}],
   notes:['출결 특기사항에는 필요할 때 ‘미인가 교육시설(64일)’처럼 사유를 적을 수 있습니다.'],
   law:['「대안교육기관에 관한 법률」 제5조(등록), 제10조(취학 의무 유예)','「대안교육기관에 관한 법률 시행령」 제7조','「초·중등교육법 시행령」 제28조, 제29조'],
-  qa:[11,17], tools:['judge'], ext:['unexcused'] },
+  qa:[11,17], tools:['judge'], ext:['unexcused'], figs:['altfind'] },
 
 { id:'longabs', grp:'ex', icon:'user', title:'연락 없이 계속 결석해요', sub:'장기결석에 따른 정원 외 학적관리',
   sum:'정당한 사유 없이 그 학년도 <b>수업일수의 3분의 1 이상</b> 결석한 학생은 의무교육관리위원회 심의를 거쳐 학칙에 따라 정원 외로 학적을 관리할 수 있습니다. 그때까지는 미인정결석 학생으로 소재·안전을 확인하며 관리합니다.',
@@ -1325,7 +1357,7 @@ const SIT = [
   ]},
   neis:[{p:'[학적]-[위탁학생관리]-[위탁학생등록]', h:'교육 구분: 대안교육위탁교육기관 (학생 미혼모는 기타)'}],
   law:['「초·중등교육법 시행령」 제54조(위탁교육), 제31조 ④'],
-  qa:[], tools:[] },
+  qa:[], tools:[], figs:['altfind'] },
 
 { id:'juvenile', grp:'wt', icon:'gavel', title:'법원 처분으로 학교에 못 나와요', sub:'소년원·소년분류심사원·보호관찰 등',
   sum:'법원 소년부 처분이나 보호관찰로 학교에 나오지 못하는 기간은 <b>기관과 처분 종류에 따라</b> 위탁학생으로 관리하거나, 출석인정 결석, 또는 미인정결석으로 처리합니다.',
@@ -1726,11 +1758,16 @@ window.addEventListener('popstate', e => {
   store.set('hj_p', p); render(p); window.scrollTo(0,0);
 });
 
+document.addEventListener('change', e => {
+  if(e.target && e.target.id==='altReg'){ store.set('hj_altreg', e.target.value); const o=document.getElementById('altRegOut'); if(o) o.innerHTML = altRegOut(e.target.value); }
+});
 document.addEventListener('click', e => {
   const ca = e.target.closest('[data-ckall]');
   if(ca){ const box = ca.parentElement.nextElementSibling; const ds = box ? box.querySelectorAll('details') : []; const open = ca.textContent.includes('펼치기'); ds.forEach(d=>d.open=open); ca.textContent = open ? '모두 접기' : '모두 펼치기'; return; }
+  const al = e.target.closest('[data-aflist]');
+  if(al){ const f = document.getElementById('altfind'); if(f){ f.querySelectorAll('[data-afl]').forEach(x=>x.classList.toggle('hl', x.dataset.afl===al.dataset.aflist)); const y = f.getBoundingClientRect().top + window.scrollY - 120; window.scrollTo({top:y, behavior:'smooth'}); const sel=document.getElementById('altReg'); if(sel && !sel.value) setTimeout(()=>sel.focus({preventScroll:true}),500); } return; }
   const sc = e.target.closest('[data-scroll]');
-  if(sc){ const t = document.getElementById(sc.dataset.scroll); if(t){ const y = t.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({top:y, behavior:'smooth'}); } return; }
+  if(sc){ const t = document.getElementById(sc.dataset.scroll); if(t){ const y = t.getBoundingClientRect().top + window.scrollY - 120; window.scrollTo({top:y, behavior:'smooth'}); } return; }
   const g = e.target.closest('[data-go]');
   if(g){ e.preventDefault(); const p = g.dataset.go; if(p==='search' && g.dataset.q!==undefined) searchQ = g.dataset.q; if(g.dataset.preset) g.dataset.preset.split(';').forEach(kv=>{ const [k,v]=kv.split('='); if(k) store.set(k, v); }); go(p); return; }
   const c = e.target.closest('[data-copy]');
@@ -1951,7 +1988,53 @@ function swimList(nowX){
   if(!put) out += `<li class="now"><span>오늘</span></li>`;
   return `<ul class="swim-v">${out}</ul>`;
 }
-const FIGS = {swim:figSwim, flow:figFlow, state:figState};
+
+/* --- 대안교육 기관 목록 찾기 --- */
+const ALTREG = [
+  {k:'서울', name:'서울특별시교육청', links:[
+    {t:'등록 대안교육기관 현황', d:'서울 소재 등록 기관 목록', url:'https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1524'},
+    {t:'대안교육 공지사항', d:'지정 대안교육 위탁교육기관 안내 등', url:'https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1134'}]},
+  {k:'부산', name:'부산광역시교육청', url:'https://www.pen.go.kr'},
+  {k:'대구', name:'대구광역시교육청', url:'https://www.dge.go.kr'},
+  {k:'인천', name:'인천광역시교육청', url:'https://www.ice.go.kr'},
+  {k:'대전', name:'대전광역시교육청', url:'https://www.dje.go.kr'},
+  {k:'울산', name:'울산광역시교육청', url:'https://www.use.go.kr'},
+  {k:'세종', name:'세종특별자치시교육청', url:'https://www.sje.go.kr'},
+  {k:'경기', name:'경기도교육청', url:'https://www.goe.go.kr'},
+  {k:'강원', name:'강원특별자치도교육청', url:'https://www.gwe.go.kr'},
+  {k:'충북', name:'충청북도교육청', url:'https://www.cbe.go.kr'},
+  {k:'충남', name:'충청남도교육청', url:'https://www.cne.go.kr'},
+  {k:'전북', name:'전북특별자치도교육청', url:'https://www.jbe.go.kr'},
+  {k:'전남광주', name:'전남광주통합특별시교육청', links:[
+    {t:'학업중단예방 및 대안교육 › 대안교육', d:'대안학교·대안교육 안내 페이지', url:'https://www.jge.go.kr/jgeasprev/cm/cntnts/cntntsView.do?mi=2404&cntntsId=748'}]},
+  {k:'경북', name:'경상북도교육청', url:'https://www.gbe.kr'},
+  {k:'경남', name:'경상남도교육청', url:'https://www.gne.go.kr'},
+  {k:'제주', name:'제주특별자치도교육청', url:'https://www.jje.go.kr'}
+];
+function altRegOut(k){
+  const R = ALTREG.find(x=>x.k===k);
+  if(!R) return `<div class="af-tip">시·도를 고르면 그 교육청의 대안교육 안내로 가는 길을 보여 드립니다.</div>`;
+  const go = ic('out');
+  const links = R.links
+    ? R.links.map(L=>`<a href="${L.url}" target="_blank" rel="noopener"><span><b>${L.t}</b><small>${R.name} · ${L.d}</small></span><span class="ar">${go}</span></a>`).join('')
+    : `<a href="${R.url}" target="_blank" rel="noopener"><span><b>${R.name} 누리집</b><small>누리집 검색창에 ‘대안교육’을 입력해 찾으세요</small></span><span class="ar">${go}</span></a>`;
+  return `<div class="af-out">${links}</div><div class="af-tip">${R.links?'페이지 주소가 바뀌어 열리지 않으면 교육청 누리집에서 ‘대안교육’을 검색하세요.':'교육청마다 메뉴 이름이 달라 바로가기 대신 누리집으로 연결합니다. ‘대안교육기관 등록’, ‘대안교육 위탁교육기관 지정’, ‘대안학교 현황’으로 검색하면 빠릅니다.'}</div>`;
+}
+function figAltFind(){
+  const k = store.get('hj_altreg')||'';
+  return `<div class="fig" id="altfind"><div class="ft">${ic('compass')}기관 종류 확인 3단계 <small>목록에서 찾으면 처리가 정해집니다</small></div>
+  <div class="af-steps">
+    <div class="nd"><b><span class="n">1</span>기관 이름 확인</b>보호자에게 기관의 정확한 이름과 <b style="display:inline;font-size:inherit">소재지(시·도)</b>를 받습니다.</div><div class="ar"></div>
+    <div class="nd"><b><span class="n">2</span>세 목록에서 찾기</b>기관이 있는 시·도 교육청 목록을 봅니다.<div class="af-ls"><span data-afl="hak">① 학력인정 대안학교 (인가)</span><span data-afl="wt">② 대안교육 위탁교육기관 (지정)</span><span data-afl="reg">③ 대안교육기관 (등록)</span></div></div><div class="ar"></div>
+    <div class="nd"><b><span class="n">3</span>어디에 있나요?</b><div class="af-rs"><span><i>①</i> → 전학</span><span><i>②</i> → 위탁교육 (학적 유지)</span><span><i>③</i> → 유예 → 정원 외</span><span class="no"><i>✕</i> 어디에도 없음 → 미인정결석</span></div></div>
+  </div>
+  <div class="af-reg"><div class="top"><label for="altReg">📋 기관이 있는 시·도</label><select id="altReg"><option value="">시·도 선택</option>${ALTREG.map(R=>`<option value="${R.k}" ${R.k===k?'selected':''}>${R.k}</option>`).join('')}</select></div>
+  <div id="altRegOut">${altRegOut(k)}</div>
+  <div class="af-tip" style="margin-top:6px">다른 시·도에 등록된 대안교육기관도 인정됩니다. 학생 주소지가 아니라 <b>기관이 있는 곳</b>의 교육청 목록을 보세요. 목록은 등록·지정 공고에 따라 수시로 바뀝니다.</div></div></div>`;
+}
+const afBtn = (key, label) => `<br><button class="af-btn" data-aflist="${key}">📋 ${label}</button>`;
+
+const FIGS = {altfind:figAltFind, swim:figSwim, flow:figFlow, state:figState};
 
 
 /* --- 먼저 확인: 제목 + 펼치기 --- */
@@ -2203,7 +2286,7 @@ const JR = {
   R_trans:{c:'b',t:'전학',b:['학력인정 대안학교는 인가받은 각종학교이므로 일반 전학 절차로 처리합니다.'],s:'alt'},
   R_yuAlt:{c:'b',t:'유예 → 정원 외',b:['유예 신청서, 대안교육기관 재학증명서, 학부모 소견서를 받아 위원회 심의를 거칩니다.','미인정결석으로 처리하지 않습니다.'],s:'alt'},
   R_wituk:{c:'b',t:'위탁교육 (학적 유지)',b:['원적교 학적을 유지하며 위탁교육으로 처리합니다. 위탁 기간 출석은 원적교에서 인정합니다.'],s:'alt'},
-  R_altchk:{c:'a',t:'기관 종류부터 확인',b:['교육부 누리집 대안교육기관 목록이나 시·도교육청에서 등록·인가 여부를 확인하세요.','종류에 따라 전학 / 위탁 / 유예 / 미인정결석으로 처리가 완전히 달라집니다.'],s:'alt'}
+  R_altchk:{c:'a',t:'기관 종류부터 확인',b:['기관이 있는 시·도 교육청의 <b>인가 대안학교 · 지정 위탁교육기관 · 등록 대안교육기관</b> 목록을 차례로 찾아보세요.','① 인가 학교 → 전학, ② 지정 위탁기관 → 위탁교육, ③ 등록 기관 → 유예, 어디에도 없으면 → 미인정결석입니다.','아래 ‘자세한 절차 보기’를 누르면 맨 위에서 시·도별 교육청 목록으로 바로 갈 수 있습니다.'],s:'alt'}
 };
 let jPath = [];
 function judgeRender(){
@@ -2491,7 +2574,8 @@ function pLib(){
   return `<h1 class="h1">자료실</h1><p class="lead">상황 페이지 곳곳에 나오는 참고 자료를 한곳에 모았습니다.</p>
   <div class="libgrid">${LIB.map(libCard).join('')}</div>
   <h2 class="h2"><span class="bar" style="background:var(--vio)"></span>함께 쓰면 좋은 사이트</h2>
-  <div class="ext">${['attend','unexcused','foreign','trip','infect'].map(extLink).join('')}</div>`;
+  <div class="ext">${['attend','unexcused','foreign','trip','infect'].map(extLink).join('')}</div>
+  <button class="lawhint" data-go="sit:alt" style="margin-top:10px">${ic('compass')}<span><b>시·도교육청 대안교육 기관 목록</b> — 인가 대안학교·지정 위탁교육기관·등록 대안교육기관을 지역별로 찾기</span>${ic('arr')}</button>`;
 }
 
 /* --- 근거 법령 --- */
