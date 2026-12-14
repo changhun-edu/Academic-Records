@@ -278,11 +278,11 @@ details.fold .fb p+p{margin-top:8px}
 .stat.past{background:var(--line2);color:var(--mute)}
 .stat.fut{background:var(--pri-50);color:var(--pri)}
 .tl{list-style:none;display:grid;gap:8px}
-.tl li{display:grid;grid-template-columns:92px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tl > li{display:grid;grid-template-columns:92px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .tl .when{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
 .tl .when small{display:block;font-weight:600;color:var(--mute);font-size:12px}
 .tl .what{font-size:14.5px}
-.tl .what b{display:block;margin-bottom:2px}
+.tl .what > b{display:block;margin-bottom:2px}
 
 /* judge */
 .jq{font-size:18px;font-weight:800;letter-spacing:-.035em;margin-bottom:12px;line-height:1.4}
@@ -397,7 +397,7 @@ footer a{color:var(--ink);font-weight:700}
   .h1{font-size:23px}
   .qlinks{grid-template-columns:1fr 1fr}
   .f2{grid-template-columns:1fr}
-  .tl li{grid-template-columns:78px 1fr}
+  .tl > li{grid-template-columns:78px 1fr}
   .cm li{grid-template-columns:72px 1fr}
 }
 @media print{header.top,.lic,footer,.toc,.nextnav{display:none}body{background:#fff}}
@@ -438,6 +438,79 @@ footer a{color:var(--ink);font-weight:700}
 .sgrp small{font-weight:600;color:var(--mute)}
 details.lawres{margin-top:16px}
 details.lawres>summary{font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+
+/* ===== 도식 (figures) ===== */
+.fig{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.fig + .fig{margin-top:12px}
+.fig .ft{font-size:14px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+.fig .ft small{flex-basis:100%}
+@media (min-width:621px){.fig .ft small{flex-basis:auto}}
+.fig .ft small{font-weight:600;color:var(--mute);font-size:12.5px}
+/* 연간 스윔레인 */
+.swim-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 4px}
+.swim{min-width:640px;position:relative}
+.swim .mh{display:grid;grid-template-columns:76px repeat(6,1fr);font-size:12px;font-weight:700;color:var(--sub);border-bottom:1px solid var(--line)}
+.swim .mh span{padding:4px 0 6px 6px;border-left:1px dashed var(--line)}
+.swim .mh span:first-child{border-left:0;padding-left:0}
+.swim .mh span.ny{color:var(--pri)}
+.swim .lane{display:grid;grid-template-columns:76px 1fr;border-bottom:1px solid var(--line2)}
+.swim .lane:last-child{border-bottom:0}
+.swim .ln{font-size:12.5px;font-weight:800;padding:8px 0;display:flex;align-items:center;gap:6px}
+.swim .ln i{width:8px;height:8px;border-radius:2px;flex:none}
+.swim .ln,.swim .mh span:first-child{position:sticky;left:0;background:#fff;z-index:4}
+.swim .trk{position:relative;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/6 - 1px),var(--line2) calc(100%/6 - 1px),var(--line2) calc(100%/6))}
+.swim .bar{position:absolute;height:22px;border-radius:6px;font-size:11.5px;font-weight:700;line-height:22px;padding:0 6px;white-space:nowrap;text-align:left;overflow:visible;border-left:3px solid;cursor:pointer}
+.swim .bar:hover{filter:brightness(.96);z-index:2}
+.swim .bar.pt{width:12px!important;padding:0;border-left:0;border-radius:50%;height:12px;margin-top:5px}
+.swim .bar.pt span{position:absolute;left:16px;top:-5px}
+.swim .now{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--red);z-index:3;pointer-events:none}
+.swim .now b{position:absolute;top:-2px;left:3px;font-size:11px;color:#fff;background:var(--red);padding:0 5px;border-radius:4px;white-space:nowrap}
+.swim-hint{display:none;font-size:12px;color:var(--mute);margin-top:6px}
+@media (max-width:700px){.swim-hint{display:block}}
+/* 명부 흐름도 */
+.flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr;align-items:stretch}
+.flow .nd{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
+.flow .nd .tg{font-size:11px;font-weight:700;color:var(--mute)}
+.flow .nd b{font-size:14px;letter-spacing:-.03em}
+.flow .nd .dt{margin-top:auto;font-weight:700;font-size:11.5px;padding:2px 6px;border-radius:5px;align-self:flex-start}
+.flow .nd.me{border-color:var(--pri);background:var(--pri-50)}
+.flow .ar{display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:800}
+.flow .ar::after{content:"→";font-size:18px}
+.flow2{margin-top:12px;display:grid;gap:8px}
+.flow2 .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--sub)}
+.flow2 .row2 .bd{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--amb-50);color:var(--amb)}
+.flow2 .row2.nw .bd{background:var(--line2);color:var(--sub)}
+@media (max-width:620px){
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow .ar{height:22px}
+  .flow .ar::after{content:"↓"}
+}
+/* 본교확인 상태도 */
+.stm{display:grid;grid-template-columns:1fr 34px 1fr 64px 1fr;grid-template-areas:"u a1 t a2 g" "u a3 n x  y";gap:8px 0;align-items:center}
+.stm .st{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:12.5px;line-height:1.45}
+.stm .st b{display:block;font-size:15px;letter-spacing:-.03em;margin-bottom:2px}
+.stm .u{grid-area:u;background:var(--line2);border-style:dashed}
+.stm .t{grid-area:t;border-color:var(--grn);background:var(--grn-50)}
+.stm .n{grid-area:n}
+.stm .g{grid-area:g;border-color:var(--pri);background:var(--pri-50)}
+.stm .y{grid-area:y;color:var(--mute);border-style:dashed;text-align:center}
+.stm .ar{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:var(--sub);text-align:center;line-height:1.25}
+.stm .ar i{font-style:normal;font-size:18px;color:var(--mute);line-height:1}
+.stm .a1{grid-area:a1;align-self:end}.stm .a3{grid-area:a3;align-self:start}
+.stm .a2{grid-area:a2}.stm .x{grid-area:x}
+.stm .a2 .c{color:var(--red)}
+.stm .ar .mb{display:none}
+.locks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.locks div{background:var(--red-50);color:#6B1E10;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5}
+.locks b{display:block;font-size:13px}
+.stm-rule{margin-top:10px;font-size:12.5px;background:var(--amb-50);color:#5E3A06;border-radius:10px;padding:8px 11px}
+@media (max-width:620px){
+  .stm{grid-template-columns:1fr 1fr;grid-template-areas:"u u" "a1 a3" "t n" "a2 x" "g y";gap:4px 8px}
+  .stm .a1,.stm .a3{align-self:center}
+  .stm .ar .dk{display:none}
+  .stm .ar .mb{display:block}
+  .locks{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -636,7 +709,7 @@ const SIT = [
     '명부 전산 연계는 아동학대 위기 신호를 일찍 발견하려는 관계부처 대책(2026. 4.)에서 나왔습니다. 명부 대조와 예비소집 응소 확인이 아동 안전 확인의 첫 단계라는 점을 기억하세요.',
     '<b>2027년 개발 예고</b>: 입학연기 대상자 명단(1월 초, 교육장)과 미취학·유예·면제 통보(3월~, 학교장)도 전산으로 연계할 예정입니다. 시행되면 이 안내를 고치겠습니다.'],
   law:['「초·중등교육법 시행령」 제15조, 제17조(취학의 통지 등)','교육부, 2027학년도 초등학교 취학통지 주요사항 및 홍보 계획','교육부, 2027학년도 취학아동명부 온라인 통보 계획(안)','나이스 (초등)학교 취학업무 사용자 매뉴얼 (help.neis.go.kr)'],
-  qa:[66,67,68,69,10,70,71,59,60,61,64], tools:['rgen'] },
+  qa:[66,67,68,69,10,70,71,59,60,61,64], tools:['rgen'], figs:['flow','state'] },
 
 { id:'prelim', grp:'in', icon:'bell', title:'예비소집에 오지 않았어요', sub:'미응소 아동의 소재·안전 확인',
   sum:'예비소집은 입학 안내 자리이기 전에 <b>아동이 실제로 있는지, 안전한지</b> 확인하는 절차입니다. 오지 않은 아동은 전화 확인 → 행정정보 확인 → 추가 예비소집 → 가정방문·경찰 협조 순으로 끝까지 확인합니다.',
@@ -1726,10 +1799,92 @@ function pSits(){
   ${groupBlocks(false)}
   <div class="note b" style="margin-top:18px">${ic('compass')}<div>어느 처리에 해당하는지 헷갈리면 <button class="btn sm" style="margin-left:4px" data-go="tool:judge">처리 판별기</button>로 몇 가지 질문에 답해 보세요.</div></div>`;
 }
+
+/* ============================================================
+   도식 (인포그래픽)
+   ============================================================ */
+const SWIM_DIM = [31,30,31,31,28,31]; // 10,11,12,1,2,3월
+const swimOff = (mo, d) => { const i = mo>=10 ? mo-10 : mo+2; return i + (d-1)/SWIM_DIM[i]; };
+const SWIM_LANES = [
+  {k:'보호자', c:'var(--amb)', bg:'var(--amb-50)', rows:2, bars:[
+    {r:0, a:[10,1], b:[12,31], t:'조기입학·입학연기 신청 (행정복지센터)', go:'sit:early'},
+    {r:1, a:[12,3], b:[12,20], t:'정부24 통지서', go:'sit:roster'},
+    {r:1, a:[1,1], b:[3,1], t:'취학유예 신청 (학교)', go:'sit:early'}]},
+  {k:'읍·면·동', c:'var(--vio)', bg:'var(--vio-50)', rows:2, bars:[
+    {r:0, a:[10,1], b:[10,31], t:'명부 작성', go:'sit:roster'},
+    {r:0, a:[11,1], b:[11,30], t:'명부 열람', go:'sit:roster'},
+    {r:1, a:[12,10], b:[12,20], t:'취학통지', go:'sit:roster'},
+    {r:0, a:[12,21], b:[1,5], t:'2차 명부', go:'sit:roster'}]},
+  {k:'교육지원청', c:'var(--cyn)', bg:'var(--cyn-50)', rows:1, bars:[
+    {r:0, a:[11,1], b:[11,30], t:'입학기일·학구 통보', go:'sit:change'},
+    {r:0, a:[12,11], b:[12,20], t:'명부 검증·전송', go:'sit:roster'}]},
+  {k:'학교', c:'var(--pri)', bg:'var(--pri-50)', rows:3, bars:[
+    {r:0, a:[12,11], b:[2,28], t:'명부 대조 · 본교확인 정리', go:'sit:roster'},
+    {r:0, a:[3,2], b:[3,16], t:'입학식', go:'sit:noshow'},
+    {r:1, a:[1,10], b:[1,20], t:'예비소집', go:'sit:prelim'},
+    {r:1, a:[2,1], b:[2,28], t:'학적 일괄생성 → 반편성', go:'tool:rgen'},
+    {r:2, a:[1,21], b:[2,28], t:'미응소 소재·안전 확인', go:'sit:prelim'},
+    {r:2, a:[3,3], b:[3,16], t:'미입학 확인', go:'sit:noshow'}]}
+];
+function figSwim(){
+  const t = today(), mo = t.getMonth()+1;
+  const inWin = mo>=10 || mo<=3;
+  const nowX = inWin ? swimOff(mo, t.getDate()) : -1;
+  const pct = v => (v/6*100).toFixed(2)+'%';
+  const months = ['10월','11월','12월','1월','2월','3월'];
+  const lanes = SWIM_LANES.map(L=>{
+    const h = L.rows*28+8;
+    const bars = L.bars.map(B=>{
+      const x0 = swimOff(B.a[0],B.a[1]), i1 = B.b[0]>=10?B.b[0]-10:B.b[0]+2, x1 = swimOff(B.b[0],B.b[1]) + 1/SWIM_DIM[i1];
+      return `<button class="bar" data-go="${B.go}" title="${B.t} (${B.a[0]}. ${B.a[1]}.~${B.b[0]}. ${B.b[1]}.)" style="left:${pct(x0)};width:${pct(x1-x0)};top:${4+B.r*28}px;background:${L.bg};border-color:${L.c};color:${L.c}">${B.t}</button>`;
+    }).join('');
+    return `<div class="lane"><div class="ln"><i style="background:${L.c}"></i>${L.k}</div><div class="trk" style="height:${h}px">${bars}</div></div>`;
+  }).join('');
+  setTimeout(()=>{ document.querySelectorAll('.swim-sc').forEach(sc=>{ const n=sc.querySelector('.now'); if(n && sc.scrollWidth>sc.clientWidth) sc.scrollLeft = Math.max(0, n.offsetLeft - sc.clientWidth/2); }); }, 0);
+  const now = nowX>=0 ? `<div class="now" style="left:calc(76px + (100% - 76px) * ${(nowX/6).toFixed(4)})"><b>오늘</b></div>` : '';
+  return `<div class="fig"><div class="ft">${ic('cal')}취학 업무 한 장 흐름 <small>입학 전해 10월 → 입학하는 해 3월 · 막대를 누르면 자세한 안내로</small></div>
+  <div class="swim-sc"><div class="swim"><div class="mh"><span></span>${months.map((m,i)=>`<span class="${i>=3?'ny':''}">${m}</span>`).join('')}</div>${lanes}${now}</div></div>
+  <div class="swim-hint">← 옆으로 밀어 보세요 →</div></div>`;
+}
+function figFlow(){
+  return `<div class="fig"><div class="ft">${ic('swap')}명부가 학교에 오는 길 <small>2027학년도 신입생부터</small></div>
+  <div class="flow">
+    <div class="nd"><span class="tg">주민등록시스템</span><b>읍·면·동</b>취학아동명부 작성, 전입·전출 등 변동 입력<span class="dt" style="background:var(--vio-50);color:var(--vio)">~11. 30.</span></div><div class="ar"></div>
+    <div class="nd"><span class="tg">연계</span><b>행정정보공동이용시스템</b>공문 대신 시스템으로 넘김 (주민번호 뒷자리 마스킹 해제 상태)<span class="dt" style="background:var(--line2);color:var(--sub)">자동</span></div><div class="ar"></div>
+    <div class="nd"><span class="tg">나이스</span><b>교육지원청</b>배정 학교 분류 검증, 오류 정정, 국·공·사립 확인 후 전송<span class="dt" style="background:var(--cyn-50);color:var(--cyn)">12. 11.~12. 20.</span></div><div class="ar"></div>
+    <div class="nd me"><span class="tg">나이스</span><b>학교</b>[취학대상자 관리] 본교확인 → 예비소집 → 학적 일괄생성<span class="dt" style="background:#fff;color:var(--pri)">12월~2월</span></div>
+  </div>
+  <div class="flow2">
+    <div class="row2"><span class="bd">2027 개발 예정</span><span>입학연기 대상자 명단 → 교육장 (1월 초) · 미취학·유예·면제 통보 → 학교장 (3월~)도 전산 연계</span></div>
+    <div class="row2 nw"><span class="bd">예외</span><span><b>신설학교</b>는 온라인 통보 불가 → 읍·면·동과 공문으로 명부를 주고받고, 교육지원청이 누락을 챙김</span></div>
+  </div></div>`;
+}
+function figState(){
+  return `<div class="fig"><div class="ft">${ic('compass')}본교확인 상태 한눈에 <small>[입학]-[취학관리]</small></div>
+  <div class="stm">
+    <div class="st u"><b>미확인</b>교육지원청 전송 직후 모든 아동의 상태</div>
+    <div class="ar a1"><i class="dk">↗</i><i class="mb">↓</i>저장</div>
+    <div class="ar a3"><i class="dk">↘</i><i class="mb">↓</i>저장</div>
+    <div class="st t"><b>대상</b>적령아동 · 조기입학자 · 기타(유예 후 입학, 과령)</div>
+    <div class="st n"><b>비대상</b>타교입학 · 취학유예 · 취학면제 · 불취학 · 입학연기 · 기타</div>
+    <div class="ar a2"><i class="dk">⇄</i><i class="mb">⇅</i>{학적생성}<span class="c">{학적생성취소}</span></div>
+    <div class="ar x"><i>✕</i></div>
+    <div class="st g"><b>예비학적</b>[학적일괄생성]으로 생성 → 반편성</div>
+    <div class="st y">예비학적 만들지 않음</div>
+  </div>
+  <div class="stm-rule">${ic('warn')} <b>미확인이 한 명이라도 남으면 학적이 생성되지 않습니다.</b> 입학하지 않는 아동도 지우지 말고 ‘비대상’으로 저장하세요.</div>
+  <div class="locks">
+    <div><b>🔒 다른 학교가 먼저 ‘대상’ 저장</b>공동학구 아동은 우리 화면에서 ‘타교등록’으로 잠김 → 그 학교가 ‘비대상’으로 바꿔야 풀림</div>
+    <div><b>🔒 진급대상자를 먼저 생성</b>{학적생성취소} 버튼이 사라짐 → [진급대상자 생성]에서 입학 대상자 생성을 먼저 취소</div>
+  </div></div>`;
+}
+const FIGS = {swim:figSwim, flow:figFlow, state:figState};
+
 const TOOLNAME = id => (TOOLS.find(t=>t.id===id)||{}).t || id;
 function pSit(s){
   const secs = [];
   const add = (id, label, body) => { if(body) secs.push({id, label, body}); };
+  add('s-fg','한눈에 보기', s.figs ? s.figs.map(f=>FIGS[f]()).join('') : '');
   add('s-br','갈림길', s.branch ? `<div class="branch"><div class="${s.branch.cls==='b'?'y':'y'}" ${s.branch.cls==='b'?'style="background:var(--pri-50);color:#203361"':''}><b>${s.branch.y.t}</b>${s.branch.y.d}</div><div class="n" ${s.branch.cls==='b'?'style="background:var(--grn-50);color:#123F30"':''}><b>${s.branch.n.t}</b>${s.branch.n.d}</div></div>` : '');
   add('s-tb','구분표', s.table ? tableHTML(s.table) : '');
   add('s-t2', s.t2 ? s.t2.label : '', s.t2 ? tableHTML(s.t2.table, !!s.t2.stack) + (s.t2.note?`<p class="small muted" style="margin-top:8px">${s.t2.note}</p>`:'') : '');
@@ -1845,6 +2000,7 @@ function pTool(id){
   if(id==='rgen') return head + `
     <div class="card pad" style="margin-top:16px"><div class="docs" id="rgL">${RGEN.map((r,i)=>`<label><input type="checkbox" data-rg="${i}"><span>${r.q}<small>${r.h}</small></span></label>`).join('')}</div></div>
     <div class="out" id="rgOut"></div>
+    <div style="margin-top:22px">${figState()}</div>
     <h2 class="h2" style="margin-top:22px">본교확인 값 고르기</h2>
     <table class="tbl" style="margin-top:8px"><tr><th>본교확인</th><th>사유</th><th>이럴 때</th></tr>
       <tr><td>미확인</td><td>해당없음</td><td>교육지원청 전송 직후 상태. 남아 있으면 학적 생성 불가</td></tr>
@@ -2134,6 +2290,7 @@ function pCal(){
   const yr = CAL.filter(c=>c.m!==0), hitI = yr.findIndex(c=>calHit(c,m));
   const ordered = hitI>=0 ? [...yr.slice(hitI), ...yr.slice(0,hitI), ...CAL.filter(c=>c.m===0)] : CAL;
   return `<h1 class="h1">이달의 업무</h1><p class="lead">이번 달 할 일부터 보여 드립니다. 취학 업무(입학 전해 10월~입학하는 해 3월)와 학년 중·학년말 학적 업무를 달마다 정리했습니다. 지금 진행 중인 ${ny}학년도 신입생은 <b>${ny-7}년생</b>입니다.</p>
+  <div style="margin-top:16px">${figSwim()}</div>
   <div class="cal" style="margin-top:16px">${ordered.map(c=>`<div class="cm ${calHit(c,m)?'now':''}"><div class="ch2"><b>${c.lab||(c.m?c.m+'월':'연중')}</b><span>${c.y}${calHit(c,m)?' · 이번 달':''}</span></div><ul>${c.items.map(i=>`<li><span class="dd">${i[0]}</span><span>${i[1]}<span class="who">${i[2]}</span></span></li>`).join('')}</ul></div>`).join('')}</div>
   <p class="small muted" style="margin-top:12px">취학통지서는 정부24(PC)에서도 열람·발급할 수 있습니다(세부 문의: 정부24 콜센터 1588-2188). 교육지원청별 세부 일정은 해마다 내려오는 취학업무 추진계획을 확인하세요.</p>`;
 }
