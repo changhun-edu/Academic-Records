@@ -173,9 +173,9 @@ mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
 .shead{padding:20px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
 .shead .h1{margin-top:8px}
 .sum{margin-top:12px;font-size:15.5px;color:#2A3242;padding-top:12px;border-top:1px dashed var(--line)}
-.toc{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
 .toc::-webkit-scrollbar{display:none}
-.toc button{flex:none;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub)}
+.toc button{flex:none;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub)}
 .toc button:hover{color:var(--ink);border-color:var(--ink)}
 .sec{scroll-margin-top:120px}
 .checks{display:grid;gap:8px}
@@ -465,8 +465,16 @@ details.lawres>summary{font-size:13.5px;font-weight:700;color:var(--sub);cursor:
 .swim .bar.pt span{position:absolute;left:16px;top:-5px}
 .swim .now{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--red);z-index:3;pointer-events:none}
 .swim .now b{position:absolute;top:-2px;left:3px;font-size:11px;color:#fff;background:var(--red);padding:0 5px;border-radius:4px;white-space:nowrap}
-.swim-hint{display:none;font-size:12px;color:var(--mute);margin-top:6px}
-@media (max-width:700px){.swim-hint{display:block}}
+.swim-v{display:none;list-style:none;position:relative;padding-left:14px;border-left:2px solid var(--line)}
+.swim-v li{position:relative;margin-bottom:6px}
+.swim-v li::before{content:"";position:absolute;left:-20px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid #fff}
+.swim-v button{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;width:100%;text-align:left;background:var(--bg2,#fff);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:9px;padding:7px 10px;font-size:13.5px;line-height:1.45}
+.swim-v .dt{font-size:12px;font-weight:800;color:var(--c);min-width:92px}
+.swim-v .wh{font-size:11.5px;font-weight:700;color:var(--mute);margin-left:auto}
+.swim-v li.now{margin:4px 0 10px}
+.swim-v li.now::before{background:var(--red);left:-21px;width:12px;height:12px;top:3px}
+.swim-v li.now span{font-size:12px;font-weight:800;color:#fff;background:var(--red);border-radius:5px;padding:1px 8px}
+@media (max-width:620px){.swim-sc{display:none}.swim-v{display:block}}
 /* 명부 흐름도 */
 .flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr;align-items:stretch}
 .flow .nd{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;font-size:12.5px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
@@ -1893,11 +1901,10 @@ function figSwim(){
     }).join('');
     return `<div class="lane"><div class="ln"><i style="background:${L.c}"></i>${L.k}</div><div class="trk" style="height:${h}px">${bars}</div></div>`;
   }).join('');
-  setTimeout(()=>{ document.querySelectorAll('.swim-sc').forEach(sc=>{ const n=sc.querySelector('.now'); if(n && sc.scrollWidth>sc.clientWidth) sc.scrollLeft = Math.max(0, n.offsetLeft - sc.clientWidth/2); }); }, 0);
   const now = nowX>=0 ? `<div class="now" style="left:calc(76px + (100% - 76px) * ${(nowX/6).toFixed(4)})"><b>오늘</b></div>` : '';
-  return `<div class="fig"><div class="ft">${ic('cal')}취학 업무 한 장 흐름 <small>입학 전해 10월 → 입학하는 해 3월 · 막대를 누르면 자세한 안내로</small></div>
+  return `<div class="fig"><div class="ft">${ic('cal')}취학 업무 한 장 흐름 <small>입학 전해 10월 → 입학하는 해 3월 · 누르면 자세한 안내로</small></div>
   <div class="swim-sc"><div class="swim"><div class="mh"><span></span>${months.map((m,i)=>`<span class="${i>=3?'ny':''}">${m}</span>`).join('')}</div>${lanes}${now}</div></div>
-  <div class="swim-hint">← 옆으로 밀어 보세요 →</div></div>`;
+  ${swimList(nowX)}</div>`;
 }
 function figFlow(){
   return `<div class="fig"><div class="ft">${ic('swap')}명부가 학교에 오는 길 <small>2027학년도 신입생부터</small></div>
@@ -1930,6 +1937,19 @@ function figState(){
     <div><b>🔒 다른 학교가 먼저 ‘대상’ 저장</b>공동학구 아동은 우리 화면에서 ‘타교등록’으로 잠김 → 그 학교가 ‘비대상’으로 바꿔야 풀림</div>
     <div><b>🔒 진급대상자를 먼저 생성</b>{학적생성취소} 버튼이 사라짐 → [진급대상자 생성]에서 입학 대상자 생성을 먼저 취소</div>
   </div></div>`;
+}
+function swimList(nowX){
+  const all = [];
+  SWIM_LANES.forEach(L=>L.bars.forEach(B=>all.push({L,B,x:swimOff(B.a[0],B.a[1])})));
+  all.sort((a,b)=>a.x-b.x);
+  let out = '', put = nowX<0;
+  all.forEach(o=>{
+    if(!put && o.x>nowX){ out += `<li class="now"><span>오늘</span></li>`; put = true; }
+    const same = o.B.a[0]===o.B.b[0] && o.B.a[1]===o.B.b[1];
+    out += `<li style="--c:${o.L.c}"><button data-go="${o.B.go}"><span class="dt">${o.B.a[0]}. ${o.B.a[1]}.${same?'':`~${o.B.b[0]}. ${o.B.b[1]}.`}</span><span>${o.B.t}</span><span class="wh">${o.L.k}</span></button></li>`;
+  });
+  if(!put) out += `<li class="now"><span>오늘</span></li>`;
+  return `<ul class="swim-v">${out}</ul>`;
 }
 const FIGS = {swim:figSwim, flow:figFlow, state:figState};
 
