@@ -511,6 +511,55 @@ details.lawres>summary{font-size:13.5px;font-weight:700;color:var(--sub);cursor:
   .stm .ar .mb{display:block}
   .locks{grid-template-columns:1fr}
 }
+
+/* ===== 먼저 확인 (제목 + 펼치기) ===== */
+.ckbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.ck2{display:grid;gap:6px}
+.ck2 > div,.ck2 > details{background:#fff;border:1px solid var(--line);border-radius:12px}
+.ck2 .hd,.ck2 summary{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;font-size:15px;line-height:1.55;font-weight:600;letter-spacing:-.02em}
+.ck2 summary{list-style:none;cursor:pointer;padding-right:38px;position:relative}
+.ck2 summary::-webkit-details-marker{display:none}
+.ck2 summary::after{content:"";position:absolute;right:15px;top:18px;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s}
+.ck2 details[open] > summary::after{transform:rotate(-135deg);top:21px}
+.ck2 details[open] > summary{padding-bottom:4px}
+.ck2 svg{color:var(--grn);margin-top:3px;width:18px;height:18px;flex:none}
+.ck2 .tx{flex:1}
+.ck2 .bd2{display:inline-block;font-size:11px;font-weight:800;padding:0 7px;border-radius:999px;margin-left:6px;vertical-align:2px;line-height:19px;white-space:nowrap}
+.ck2 .bd2.nw{background:var(--pri-50);color:var(--pri)}
+.ck2 .bd2.wn{background:var(--red-50);color:var(--red)}
+.ck2 .body{padding:0 14px 12px 42px;font-size:14px;color:#3A4354;line-height:1.65}
+.ck2 .hd.plain{font-weight:500}
+/* roster 전용 */
+.rk-new{display:flex;gap:10px;align-items:flex-start;background:var(--pri);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-bottom:10px}
+.rk-new .bd2{background:#fff;color:var(--pri);font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;flex:none;margin-top:1px}
+.rk-new button{color:#fff;text-decoration:underline;font-weight:700;font-size:13px;padding:0}
+.rk-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rk-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rk-box h5{font-size:13px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.rk-box ul{list-style:none;display:grid;gap:4px;font-size:14px}
+.rk-box li{display:flex;gap:7px;line-height:1.5}
+.rk-box li i{font-style:normal;font-weight:800;flex:none}
+.rk-in{border-color:var(--grn-100);background:var(--grn-50)} .rk-in h5,.rk-in li i{color:var(--grn)}
+.rk-out{background:var(--line2)} .rk-out h5,.rk-out li i{color:var(--sub)}
+.rk-dates{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rk-dates .lb{font-size:13px;font-weight:800;margin-right:4px}
+.rk-dates .dc{display:flex;flex-direction:column;align-items:center;background:var(--pri-50);color:var(--pri);border-radius:10px;padding:5px 12px;line-height:1.25}
+.rk-dates .dc b{font-size:17px;letter-spacing:-.03em}
+.rk-dates .dc small{font-size:11.5px;font-weight:700}
+.rk-dates .dc.mu{background:var(--line2);color:var(--sub)}
+.rk-dates .ar2{color:var(--mute);font-weight:800}
+.rk-fields{margin-top:8px}
+.rk-fields .fr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.rk-fields .fr > span:first-child{font-size:12.5px;font-weight:800;color:var(--sub);width:44px}
+.rk-fields .chip{font-size:13px;background:var(--line2);border-radius:7px;padding:2px 9px;font-weight:600}
+.rk-warn{margin-top:8px;font-size:13px;background:var(--red-50);color:#6B1E10;border-radius:9px;padding:7px 10px;line-height:1.5}
+.rk-ask{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.rk-ask summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:700;font-size:14.5px}
+.rk-ask summary::-webkit-details-marker{display:none}
+.rk-ask dl{padding:0 14px 12px;display:grid;gap:10px;font-size:14px}
+.rk-ask dt{font-weight:700;color:var(--pri)}
+.rk-ask dd{color:#3A4354;line-height:1.6}
+@media (max-width:560px){.rk-2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -709,7 +758,7 @@ const SIT = [
     '명부 전산 연계는 아동학대 위기 신호를 일찍 발견하려는 관계부처 대책(2026. 4.)에서 나왔습니다. 명부 대조와 예비소집 응소 확인이 아동 안전 확인의 첫 단계라는 점을 기억하세요.',
     '<b>2027년 개발 예고</b>: 입학연기 대상자 명단(1월 초, 교육장)과 미취학·유예·면제 통보(3월~, 학교장)도 전산으로 연계할 예정입니다. 시행되면 이 안내를 고치겠습니다.'],
   law:['「초·중등교육법 시행령」 제15조, 제17조(취학의 통지 등)','교육부, 2027학년도 초등학교 취학통지 주요사항 및 홍보 계획','교육부, 2027학년도 취학아동명부 온라인 통보 계획(안)','나이스 (초등)학교 취학업무 사용자 매뉴얼 (help.neis.go.kr)'],
-  qa:[66,67,68,69,10,70,71,59,60,61,64], tools:['rgen'], figs:['flow','state'] },
+  qa:[66,67,68,69,10,70,71,59,60,61,64], tools:['rgen'], figs:['flow','state'], ckfig:'roster' },
 
 { id:'prelim', grp:'in', icon:'bell', title:'예비소집에 오지 않았어요', sub:'미응소 아동의 소재·안전 확인',
   sum:'예비소집은 입학 안내 자리이기 전에 <b>아동이 실제로 있는지, 안전한지</b> 확인하는 절차입니다. 오지 않은 아동은 전화 확인 → 행정정보 확인 → 추가 예비소집 → 가정방문·경찰 협조 순으로 끝까지 확인합니다.',
@@ -1670,6 +1719,10 @@ window.addEventListener('popstate', e => {
 });
 
 document.addEventListener('click', e => {
+  const ca = e.target.closest('[data-ckall]');
+  if(ca){ const box = ca.parentElement.nextElementSibling; const ds = box ? box.querySelectorAll('details') : []; const open = ca.textContent.includes('펼치기'); ds.forEach(d=>d.open=open); ca.textContent = open ? '모두 접기' : '모두 펼치기'; return; }
+  const sc = e.target.closest('[data-scroll]');
+  if(sc){ const t = document.getElementById(sc.dataset.scroll); if(t){ const y = t.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({top:y, behavior:'smooth'}); } return; }
   const g = e.target.closest('[data-go]');
   if(g){ e.preventDefault(); const p = g.dataset.go; if(p==='search' && g.dataset.q!==undefined) searchQ = g.dataset.q; if(g.dataset.preset) g.dataset.preset.split(';').forEach(kv=>{ const [k,v]=kv.split('='); if(k) store.set(k, v); }); go(p); return; }
   const c = e.target.closest('[data-copy]');
@@ -1880,6 +1933,56 @@ function figState(){
 }
 const FIGS = {swim:figSwim, flow:figFlow, state:figState};
 
+
+/* --- 먼저 확인: 제목 + 펼치기 --- */
+function ckSplit(c){
+  if(typeof c==='object') return c;
+  const m = c.match(/^<b>([^<]*)<\/b>\s*(.*)$/s);
+  if(m && /[다요]\.?$/.test(m[1].trim())) return {t:m[1].trim(), d:m[2].trim()};
+  const plain = c.replace(/<[^>]+>/g,'');
+  const colon = plain.indexOf(':');
+  const sent = c.search(/([다요]|\))\.\s/);
+  if(colon>0 && colon<=20 && (sent<0 || plain.search(/([다요]|\))\.\s/)>colon)){
+    const ci = c.indexOf(':'); return {t:c.slice(0,ci).trim(), d:c.slice(ci+1).trim()};
+  }
+  if(sent>0){ const t=c.slice(0,sent+2).trim(), d=c.slice(sent+2).trim(); if(d) return {t,d}; }
+  return {t:c, d:''};
+}
+function ckBadge(c){
+  const p = (typeof c==='object' ? (c.t+' '+(c.d||'')) : c).replace(/<[^>]+>/g,'');
+  if(typeof c==='object' && c.tag) return c.tag;
+  if(/2027학년도부터|2026년 하반기부터|바뀌었|새로 생겼|신설/.test(p)) return 'nw';
+  if(/반드시|할 수 없|안 됩니다|되지 않습니다|금지|주의/.test(p)) return 'wn';
+  return '';
+}
+function checkHTML(list){
+  const items = list.map(c=>{
+    const x = ckSplit(c), b = ckBadge(c);
+    const bd = b==='nw' ? '<span class="bd2 nw">🆕 바뀐 점</span>' : b==='wn' ? '<span class="bd2 wn">⚠ 주의</span>' : '';
+    if(!x.d) return `<div><div class="hd plain">${ic('check')}<span class="tx">${x.t}${bd}</span></div></div>`;
+    return `<details><summary>${ic('check')}<span class="tx">${x.t}${bd}</span></summary><div class="body">${x.d}</div></details>`;
+  });
+  const n = list.filter(c=>ckSplit(c).d).length;
+  return `${n>1?`<div class="ckbar"><button class="btn sm ghost" data-ckall>모두 펼치기</button></div>`:''}<div class="ck2">${items.join('')}</div>`;
+}
+function rosterCheck(){
+  return `<div class="rk-new"><span class="bd2">🆕 2027</span><div><b>명부가 나이스로 옵니다.</b> 처음엔 모두 ‘미확인’이고, 공동학구 선점·학적 생성 뒤 수정 불가 등 새 규칙이 있습니다. <button data-scroll="s-fg">위 그림 보기 ↑</button></div></div>
+  <div class="rk-2">
+    <div class="rk-box rk-in"><h5>명부에 오르는 아동</h5><ul><li><i>✓</i>전해 1. 1.~12. 31.에 만 6세가 된 아동</li><li><i>✓</i>작년에 입학연기 · 입학 전 취학유예한 아동</li><li><i>✓</i>조기입학을 신청한 아동</li></ul></div>
+    <div class="rk-box rk-out"><h5>빠지는 아동</h5><ul><li><i>✕</i>작년에 이미 조기입학한 아동</li><li><i>✕</i>올해 입학연기를 신청한 아동</li></ul></div>
+  </div>
+  <div class="rk-dates"><span class="lb">명부는 두 번</span><span class="dc"><small>1차</small><b>~12. 20.</b></span><span class="ar2">→</span><span class="dc"><small>2차 (변동 반영)</small><b>~1. 5.</b></span><span class="ar2">→</span><span class="dc mu"><small>그 뒤</small><b>수시 통보</b></span></div>
+  <div class="rk-box rk-fields"><h5>명부에 꼭 있어야 할 정보 <span class="small muted" style="font-weight:600">시행령 제17조</span></h5>
+    <div class="fr"><span>아동</span><span class="chip">성명</span><span class="chip">주민등록번호</span><span class="chip">주소</span></div>
+    <div class="fr"><span>보호자</span><span class="chip">성명</span><span class="chip">생년월일</span><span class="chip">주소</span><span class="chip">연락처</span></div>
+    <div class="rk-warn">⚠ 빠진 정보가 있거나 <b>주민등록번호 뒷자리가 가려져(마스킹) 있으면</b> 읍·면·동에 다시 요청합니다.</div>
+  </div>
+  <details class="rk-ask"><summary>💬 보호자가 물어보면 ▸</summary><dl>
+    <dt>정부24에서 취학통지서를 받을 수 있나요?</dt><dd>2027학년도 기준 <b>12. 3.(목) 10시~12. 20.(일) 24시</b>, PC 누리집에서만(모바일 앱 불가) 발급됩니다. 세대주뿐 아니라 아동과 같은 세대의 부모도 받을 수 있고, 조부모·후견인은 주민센터에서 보호자 변경을 먼저 해야 합니다. 행정복지센터의 우편·인편 통지(12. 10.~12. 20.)도 따로 진행됩니다.</dd>
+    <dt>출력한 통지서에 발급번호가 없어요.</dt><dd>온라인 발급물에는 원래 <b>발급번호가 없습니다.</b> 예비소집 때 그대로 접수하면 됩니다.</dd>
+  </dl></details>`;
+}
+
 const TOOLNAME = id => (TOOLS.find(t=>t.id===id)||{}).t || id;
 function pSit(s){
   const secs = [];
@@ -1888,7 +1991,7 @@ function pSit(s){
   add('s-br','갈림길', s.branch ? `<div class="branch"><div class="${s.branch.cls==='b'?'y':'y'}" ${s.branch.cls==='b'?'style="background:var(--pri-50);color:#203361"':''}><b>${s.branch.y.t}</b>${s.branch.y.d}</div><div class="n" ${s.branch.cls==='b'?'style="background:var(--grn-50);color:#123F30"':''}><b>${s.branch.n.t}</b>${s.branch.n.d}</div></div>` : '');
   add('s-tb','구분표', s.table ? tableHTML(s.table) : '');
   add('s-t2', s.t2 ? s.t2.label : '', s.t2 ? tableHTML(s.t2.table, !!s.t2.stack) + (s.t2.note?`<p class="small muted" style="margin-top:8px">${s.t2.note}</p>`:'') : '');
-  add('s-ck','먼저 확인', s.check ? `<ul class="checks">${s.check.map(c=>`<li>${ic('check')}<span>${c}</span></li>`).join('')}</ul>` : '');
+  add('s-ck','먼저 확인', s.ckfig==='roster' ? rosterCheck() : s.check ? checkHTML(s.check) : '');
   add('s-tl', s.tll || '날짜별 대응', s.timeline ? `<ul class="tl">${s.timeline.map(t=>`<li><div class="when">${t.w}</div><div class="what"><b>${t.t}</b>${t.d}</div></li>`).join('')}</ul>` : '');
   add('s-cs','경우별 처리', s.cases ? `<div class="terms">${s.cases.map(c=>`<div class="term"><b>${c.t}</b><p>${c.d}</p></div>`).join('')}</div>` : '');
   add('s-st','처리 절차', s.steps ? `<ol class="steps">${s.steps.map((t,i)=>`<li><span class="num">${i+1}</span><div class="t">${t.t}</div><div class="m">${t.who?`<span class="tag n">${t.who}</span>`:''}${t.when?`<span class="tag a">${t.when}</span>`:''}</div>${t.d?`<div class="d">${t.d}</div>`:''}</li>`).join('')}</ol>` : '');
